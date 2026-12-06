@@ -15,7 +15,12 @@ import userRoutes from './routes/users.js';
 export function createApp() {
   const app = express();
   app.disable('x-powered-by');
-  app.use(cors({ origin: config.clientOrigins }));
+  app.use(cors({
+  origin: '*', // Can also be an array of strings/RegEx or a function
+  methods: ['GET', 'POST', 'PUT', 'DELETE'],
+  allowedHeaders: ['Content-Type', 'Authorization'],
+  credentials: true
+  }));
   app.use(express.json({ limit: '100kb' }));
 
   app.get('/api/health', (_req, res) => res.json({ ok: true, time: new Date().toISOString() }));
