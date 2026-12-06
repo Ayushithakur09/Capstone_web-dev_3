@@ -18,6 +18,7 @@ export function AppProvider({ children }) {
   const [loadError, setLoadError] = useState('');
   const [toast, setToast] = useState(null);
 
+
   const notify = useCallback((msg, kind = 'ok') => {
     setToast({ msg, kind, id: Date.now() });
     setTimeout(() => setToast((t) => (t && Date.now() - t.id >= 2800 ? null : t)), 3000);
