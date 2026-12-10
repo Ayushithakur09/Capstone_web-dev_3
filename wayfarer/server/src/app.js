@@ -12,10 +12,11 @@ import reviewRoutes from './routes/reviews.js';
 import savedRoutes from './routes/saved.js';
 import userRoutes from './routes/users.js';
 
-export function createApp() {
+export function createApp() { 
   const app = express();
   app.disable('x-powered-by');
   app.use(cors({
+  // origin: 'http://localhost:5173', // Can also be an array of strings/RegEx or a function
   origin: '*', // Can also be an array of strings/RegEx or a function
   methods: ['GET', 'POST', 'PUT', 'DELETE'],
   allowedHeaders: ['Content-Type', 'Authorization'],
