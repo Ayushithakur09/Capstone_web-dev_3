@@ -18,7 +18,7 @@ export function createApp() {
   app.use(cors({
   // origin: 'http://localhost:5173', // Can also be an array of strings/RegEx or a function
   // Can also be an array of strings/RegEx or a function
-  origin: 'https://capstoneweb-dev3-frontendupdated-1uh55246j-ayushi-00eb.vercel.app', // Can also be an array of strings/RegEx or a function
+  origin: '*', // Can also be an array of strings/RegEx or a function
   methods: ['GET', 'POST', 'PUT', 'DELETE'],
   allowedHeaders: ['Content-Type', 'Authorization'],
   credentials: true
