@@ -3,7 +3,7 @@
 // For a deployed frontend, set VITE_API_URL (for example https://wayfarer-api.onrender.com/api).
 // const BASE = "https://capstone-web-dev-3-wt6t.onrender.com";
 // const BASE = "http://localhost:5000/api";
-const BASE = "https://backend-web-dev-capstone.onrender.com/api";
+const BASE = "https://capstone-web-dev-3-new-project.onrender.com/api";
 const TOKEN_KEY = 'wayfarer_token';
 
 export const getToken = () => {
