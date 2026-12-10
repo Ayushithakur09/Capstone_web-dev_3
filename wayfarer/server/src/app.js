@@ -14,7 +14,7 @@ import userRoutes from './routes/users.js';
 
 export function createApp() { 
   const app = express();
-  app.disable('x-powered-by');
+ 
   app.use(cors({
   // origin: 'http://localhost:5173', // Can also be an array of strings/RegEx or a function
   // Can also be an array of strings/RegEx or a function
@@ -23,9 +23,10 @@ export function createApp() {
   allowedHeaders: ['Content-Type', 'Authorization'],
   credentials: true
   }));
-  app.use(express.json({ limit: '100kb' }));
 
-  app.get('/api/health', (_req, res) => res.json({ ok: true, time: new Date().toISOString() }));
+  app.use(express.json());
+
+  // app.get('/api/health', (_req, res) => res.json({ ok: true, time: new Date().toISOString() }));
 
   app.use('/api/auth', authRoutes);
   app.use('/api/bootstrap', bootstrapRoutes);
@@ -37,8 +38,8 @@ export function createApp() {
   app.use('/api/saved', savedRoutes);
   app.use('/api/users', userRoutes);
 
-  app.use(notFoundHandler);
-  app.use(errorHandler);
+  // app.use(notFoundHandler);
+  // app.use(errorHandler);
 
   app.get('/', (req,res)=>{
     res.send("welcome to backend")

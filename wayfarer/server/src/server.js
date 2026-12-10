@@ -13,11 +13,11 @@ async function main() {
   }
   console.log('MongoDB connected');
 
-  // Make sure unique indexes exist before we accept traffic.
-  await mongoose.syncIndexes();
-  if (config.autoSeed) await seedIfEmpty();
+  // // Make sure unique indexes exist before we accept traffic.
+  // await mongoose.syncIndexes();
+  // if (config.autoSeed) await seedIfEmpty();
 
-  const server = createApp().listen(config.port, () => console.log(`Wayfarer API running on http://localhost:${config.port}`));
+  const server = createApp().listen(3000, () => console.log(`Wayfarer API running on http://localhost:3000`));
 
   const shutdown = () => server.close(() => mongoose.disconnect().then(() => process.exit(0)));
   process.on('SIGINT', shutdown);
